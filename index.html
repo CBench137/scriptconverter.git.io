@@ -325,6 +325,7 @@ Jane	30	87"></textarea>
                     <div class="output-section">
                         <div class="section-title">✨ Converted Output</div>
                         <textarea id="outputText" readonly placeholder="Converted text will appear here..."></textarea>
+                        <button class="convert-btn" id="copyOutputBtn" style="margin-top:10px;">📋 Copy Output</button>
                     </div>
                 </div>
 
@@ -351,7 +352,7 @@ Jane	30	87"></textarea>
                         <label class="control-label">📊 Table Detection</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="isTableContent">
+                                <input type="checkbox" id="isTableContent" onchange="toggleTableOptions()">
                                 <label for="isTableContent">Content contains table data</label>
                             </div>
                             <div class="checkbox-item">
@@ -879,6 +880,20 @@ Jane	30	87"></textarea>
                 document.getElementById('tablePreview').innerHTML = '';
             }
         }
+
+        // Copy output to clipboard
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('copyOutputBtn').addEventListener('click', function() {
+                const output = document.getElementById('outputText');
+                output.select();
+                output.setSelectionRange(0, 99999); // For mobile devices
+                document.execCommand('copy');
+                this.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    this.textContent = '📋 Copy Output';
+                }, 1200);
+            });
+        });
 
         // Clear all text areas
         function clearAll() {
